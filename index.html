@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Gestão de Faturas</title>
+        <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&family=Lora:wght@600&display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+    </head>
+    <body>
+
+        <!-- TOP BAR -->
+        <div class="topbar">
+            <div class="brand">
+                <div class="brand-icon">🧾</div>
+                    <div>
+                    <h1>Gestão de Faturas</h1>
+                    <p>Criação de título e geração de fatura</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- STEPPER -->
+        <div class="stepper-wrap">
+            <div class="stepper">
+                <div class="step active" id="pill-1" onclick="jumpTo(1)">
+                    <div class="bubble" id="bbl-1">1</div>
+                    <div>
+                        <div class="sl-main">Criar Título</div><div class="sl-sub">Dados do título</div>
+                    </div>
+                    </div>
+                    <div class="conn" id="conn-1">
+                        <div class="fill"></div>
+                    </div>
+                    <div class="step" id="pill-2" onclick="jumpTo(2)">
+                        <div class="bubble" id="bbl-2">2</div>
+                        <div>
+                            <div class="sl-main">Gerar Fatura</div><div class="sl-sub">Cartão e títulos</div>
+                        </div>
+                    </div>
+                    <div class="conn" id="conn-2">
+                        <div class="fill"></div>
+                    </div>
+                    <div class="step" id="pill-3" onclick="jumpTo(3)">
+                        <div class="bubble" id="bbl-3">3</div>
+                        <div>
+                            <div class="sl-main">Confirmar &amp; Pagar</div><div class="sl-sub">Revisão e pagamento</div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+        <!-- MAIN CARD -->
+        <div class="card">
+
+        <!-- ══ STEP 1 ══ -->
+        <div class="panel active" id="step1">
+            <div class="card-hdr hdr-s1">
+            <div class="hdr-ico ico-blue">📄</div>
+            <div class="hdr-text"><h2>Criar Título</h2><p>Preencha os dados do novo título financeiro</p></div>
+            <div class="hdr-badge">Etapa 1 de 3</div>
+            </div>
+            <div class="pb">
+
+            <!-- Pagador — campos editáveis -->
+            <div class="sec">Pagador</div>
+            <div class="fr mb10">
+                <div class="field"><label>Nome</label><input type="text" id="pNome" value="Luiza Magalhães Mota"></div>
+                <div class="field"><label>E-mail</label><input type="email" id="pEmail" value="luizammota@hotmail.com"></div>
+            </div>
+            <div class="fr fr1 mb18">
+                <div class="field" style="max-width:260px"><label>CPF / CNPJ</label><input type="text" id="pDoc" value="100.357.847-09"></div>
+            </div>
+
+            <!-- Dados do Título -->
+            <div class="sec">Dados do Título</div>
+            <div class="fr mb10">
+                <div class="field">
+                <label>Número do Título</label>
+                <div class="num-w">
+                    <input type="text" id="tNum" readonly>
+                    <button class="num-regen" onclick="regenNum()" title="Gerar novo número">↻</button>
+                </div>
+                </div>
+                <div class="field"><label>Tipo</label><div class="sel-w"><select id="tTipo"><option>Mensalidade</option><option selected>Módulo</option><option>Material</option><option>Taxa</option></select></div></div>
+            </div>
+
+            <!-- Curso (combobox) -->
+            <div class="fr fr1 mb10">
+                <div class="field">
+                <label>Curso / Descrição</label>
+                <div class="sel-w">
+                    <select id="tCurso" onchange="onCursoChange()">
+                    <option value="">— Selecione um curso —</option>
+                    </select>
+                </div>
+                </div>
+            </div>
+
+            <div class="fr fr3 mb10">
+                <div class="field"><label>Valor Previsto</label><div class="cur-w"><span class="pfx">R$</span><input type="text" id="tValor" placeholder="0,00" oninput="updatePreview(); maskCur(this)"></div></div>
+                <div class="field"><label>Vencimento</label><input type="date" id="tVenc" value="2026-02-24" onchange="updatePreview()"></div>
+                <div class="field"><label>Agendamento</label><input type="date" id="tAgen" value="2026-02-24" onchange="updatePreview()"></div>
+            </div>
+            <div class="fr fr21" style="margin-bottom:18px">
+                <div class="field"><label>Centro de Custo</label><div class="sel-w"><select><option>Linguística Aplicada</option><option>Módulos Jr</option><option>Administrativo</option></select></div></div>
+                <div class="field"><label>Situação</label><div class="sel-w"><select id="tStatus" onchange="updatePreview()"><option value="ok">Pago</option><option value="pending" selected>Pendente</option><option value="late">Atrasado</option></select></div></div>
+            </div>
+
+            <div class="sec">Prévia do Título</div>
+            <div class="t-preview">
+                <div class="tp-left">
+                <div class="tp-badge" id="pNum">—</div>
+                <div>
+                    <div class="tp-desc" id="pDesc">Selecione um curso</div>
+                    <div class="tp-meta">Venc. <span id="pVenc">—</span> &nbsp;·&nbsp; <span class="sbadge pending" id="pStatus">Pendente</span></div>
+                </div>
+                </div>
+                <div class="tp-right">
+                <div class="tp-amount" id="pValor">R$ —</div>
+                <div class="tp-date">Agend. <span id="pAgen">—</span></div>
+                </div>
+            </div>
+
+            </div>
+            <div class="card-footer">
+            <div class="fl"><button class="btn btn-ghost">✕ Cancelar</button></div>
+            <div class="fr-btns">
+                <button class="btn btn-ghost" onclick="addAndClear()">＋ Adicionar outro</button>
+                <button class="btn btn-primary" onclick="goNext(1)">Próximo →</button>
+            </div>
+            </div>
+        </div><!-- /step1 -->
+
+        <!-- ══ STEP 2 ══ -->
+        <div class="panel" id="step2">
+            <div class="card-hdr hdr-s2">
+            <div class="hdr-ico ico-green">🧾</div>
+            <div class="hdr-text"><h2>Gerar Fatura</h2><p>Dados de pagamento e revisão dos títulos</p></div>
+            <div class="hdr-badge">Etapa 2 de 3</div>
+            </div>
+            <div class="pb">
+
+            <div class="ir3 mb18" id="s2Pagador">
+                <div class="ic"><div class="lbl">Pagador</div><div class="val" id="s2Nome">—</div></div>
+                <div class="ic"><div class="lbl">CPF / CNPJ</div><div class="val a" id="s2Doc">—</div></div>
+                <div class="ic"><div class="lbl">E-mail</div><div class="val" id="s2Email" style="font-size:.75rem">—</div></div>
+            </div>
+
+            <div class="sec">Títulos Vinculados</div>
+            <div id="chipContainer" class="chips"></div>
+            <div id="emptyChips" class="empty-chips" style="display:none">Nenhum título adicionado. Volte à etapa anterior.</div>
+
+            <div class="sec">Dados do Cartão</div>
+            <label class="chk-label"><input type="checkbox" id="chkEmail"><div class="chk-box"></div><span>Cadastrar cartão via e-mail na data do primeiro agendamento</span></label>
+
+            <div class="card-prev" id="cardPreview">
+                <div class="brand-info">
+                <div class="brand-logo" id="prevBox"><span class="ph" id="prevPh">💳</span><img id="prevImg" src="" alt=""></div>
+                <div><div class="brand-name" id="prevName">Bandeira</div><div class="brand-sub" id="prevSub">Digite o número do cartão</div></div>
+                </div>
+                <div class="masked-num" id="maskedNum">•••• •••• •••• ••••</div>
+            </div>
+
+            <div class="fr fr211 mb10">
+                <div class="field"><label>Número do Cartão</label>
+                <div class="iw">
+                    <div class="ibx" id="inputBox"><span class="ph" id="inputPh">💳</span><img id="inputImg" src="" alt=""></div>
+                    <input type="text" id="cardNumber" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number" oninput="handleCard(this)">
+                </div>
+                </div>
+                <div class="field"><label>Validade</label><input type="text" id="cardExp" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" oninput="handleExp(this)"></div>
+                <div class="field"><label>CVV</label><input type="text" id="cardCvv" placeholder="•••" maxlength="4" autocomplete="cc-csc" oninput="this.value=this.value.replace(/\D/g,'')"></div>
+            </div>
+            <div class="fr" style="align-items:flex-end;margin-bottom:20px">
+                <div class="field"><label>Nome no Cartão</label><input type="text" id="cardHolder" placeholder="Como impresso no cartão" autocomplete="cc-name" oninput="this.value=this.value.toUpperCase()"></div>
+                <button class="btn-vindi">⚡ Cadastrar na Vindi</button>
+            </div>
+
+            <div class="sec">Resumo da Fatura</div>
+            <div class="tbl-w">
+                <table><thead><tr><th>Título</th><th>Vencimento</th><th>Descrição</th><th>Previsto</th><th>Recebido</th></tr></thead>
+                <tbody id="fatTbody"></tbody></table>
+                <div class="tfoot">
+                <span class="tfl" id="fatLbl">Total: 0 títulos</span>
+                <div class="tfr"><span>Previsto: <span id="fatPrev">R$ 0,00</span></span><span>Recebido: <span id="fatRec">R$ 0,00</span></span></div>
+                </div>
+            </div>
+
+            </div>
+            <div class="card-footer">
+            <div class="fl"><button class="btn btn-ghost" onclick="goBack(2)">← Voltar</button></div>
+            <div class="fr-btns">
+                <button class="btn btn-ghost">✕ Cancelar</button>
+                <button class="btn btn-primary" onclick="goNext(2)">Próximo →</button>
+            </div>
+            </div>
+        </div><!-- /step2 -->
+
+        <!-- ══ STEP 3 ══ -->
+        <div class="panel" id="step3">
+            <div class="card-hdr hdr-s3">
+            <div class="hdr-ico ico-orange">💳</div>
+            <div class="hdr-text"><h2>Confirmar &amp; Pagar</h2><p>Revise todos os dados antes de efetuar o pagamento</p></div>
+            <div class="hdr-badge" style="border-color:#f0c890;color:#b06010;">Etapa 3 de 3</div>
+            </div>
+            <div class="pb">
+
+            <div class="sec">Pagador</div>
+            <div class="ir3 mb18">
+                <div class="ic"><div class="lbl">Nome</div><div class="val" id="s3Nome">—</div></div>
+                <div class="ic"><div class="lbl">CPF / CNPJ</div><div class="val a" id="s3Doc">—</div></div>
+                <div class="ic"><div class="lbl">E-mail</div><div class="val" id="s3Email" style="font-size:.75rem">—</div></div>
+            </div>
+
+            <div class="sec">Títulos da Fatura</div>
+            <div class="tbl-w" style="margin-bottom:18px">
+                <table><thead><tr><th>Título</th><th>Vencimento</th><th>Descrição</th><th>Agendamento</th><th>Valor</th></tr></thead>
+                <tbody id="confirmTbody"></tbody></table>
+                <div class="tfoot">
+                <span class="tfl" id="confirmLbl">Total: 0 títulos</span>
+                <div class="tfr"><span>Total: <span id="confirmTotal">R$ 0,00</span></span></div>
+                </div>
+            </div>
+
+            <div class="sec">Forma de Pagamento</div>
+            <div class="card-summary">
+                <div class="cs-left">
+                <div class="cs-logo" id="csLogo"><span class="ph" id="csPh">💳</span><img id="csImg" src="" alt=""></div>
+                <div><div class="cs-name" id="csName">Cartão</div><div class="cs-masked" id="csMasked">•••• •••• •••• ••••</div></div>
+                </div>
+                <div class="cs-right"><div class="cs-rl">Titular</div><div class="cs-rv" id="csHolder">—</div></div>
+            </div>
+
+            <div class="sec">Total</div>
+            <div class="total-hero">
+                <div><div class="lbl">Total a Pagar</div><div class="amt" id="heroTotal">R$ 0,00</div></div>
+                <div class="rhs"><div class="rl">Colaborador</div><div class="rv">WESLEYPRIMA</div><div class="rl" style="margin-top:4px" id="heroDate">—</div></div>
+            </div>
+            <div class="alert-info"><span style="font-size:1rem;flex-shrink:0">ℹ️</span><div><strong>Notificação automática</strong>Após o pagamento, um comprovante será enviado para <strong id="s3EmailAlert">—</strong> e o título será marcado como <em>Pago</em>.</div></div>
+
+            </div>
+            <div class="card-footer">
+            <div class="fl"><button class="btn btn-ghost" onclick="goBack(3)">← Voltar</button></div>
+            <div class="fr-btns">
+                <button class="btn btn-ghost">✕ Cancelar</button>
+                <button class="btn btn-pay" onclick="openPayModal()">💳 Efetuar Pagamento</button>
+            </div>
+            </div>
+        </div><!-- /step3 -->
+
+        <!-- ══ STEP 4 ══ -->
+        <div class="panel" id="step4">
+            <div class="card-hdr hdr-s4">
+            <div class="hdr-ico ico-green">✅</div>
+            <div class="hdr-text"><h2>Pagamento Realizado!</h2><p>Fatura paga com sucesso</p></div>
+            </div>
+            <div class="success-wrap">
+            <div class="success-circle">✓</div>
+            <h2>Pagamento Confirmado!</h2>
+            <p>A fatura foi paga com sucesso e o comprovante foi enviado ao e-mail do pagador.</p>
+            <div class="success-cards">
+                <div class="sc"><div class="lbl">Pagador</div><div class="val" id="successNome">—</div></div>
+                <div class="sc"><div class="lbl">Total Pago</div><div class="val green" id="successTotal">R$ 0,00</div></div>
+                <div class="sc"><div class="lbl">Títulos</div><div class="val" id="successCount">—</div></div>
+                <div class="sc"><div class="lbl">Data</div><div class="val" id="successDate">—</div></div>
+            </div>
+            <div style="display:flex;gap:10px;justify-content:center">
+                <button class="btn btn-ghost" onclick="resetWizard()">＋ Nova Fatura</button>
+                <button class="btn btn-primary">📥 Baixar Comprovante</button>
+            </div>
+            </div>
+        </div><!-- /step4 -->
+
+        </div><!-- /card -->
+
+        <!-- PAY MODAL -->
+        <div class="modal-bd" id="payBd" onclick="handleBdClick(event)">
+        <div class="modal-box" id="payModal">
+            <div class="modal-stripe"></div>
+            <button class="modal-close" onclick="closePayModal()">✕</button>
+            <div class="modal-head">
+            <div class="modal-ring"><span>💳</span></div>
+            <div class="modal-kicker">Confirmar Pagamento</div>
+            <div class="modal-title">Deseja efetuar este pagamento?</div>
+            <div class="modal-desc">Confirme os dados abaixo. Após a confirmação, o valor será debitado do cartão e a fatura será fechada.</div>
+            </div>
+            <div class="modal-body">
+            <div class="detail-box">
+                <div class="drow"><div class="drow-l"><div class="drow-dot" style="background:var(--accent)"></div><span class="drow-lbl">Pagador</span></div><span class="drow-val" id="mPagador">—</span></div>
+                <div class="drow"><div class="drow-l"><div class="drow-dot" style="background:var(--acc2)"></div><span class="drow-lbl">Cartão</span></div><span class="drow-val mono" id="mMasked">•••• •••• •••• ••••</span></div>
+                <div class="drow"><div class="drow-l"><div class="drow-dot" style="background:var(--ok)"></div><span class="drow-lbl">Títulos</span></div><span class="drow-val" id="mTitulos">—</span></div>
+                <div class="drow"><div class="drow-l"><div class="drow-dot" style="background:var(--warn)"></div><span class="drow-lbl">Data</span></div><span class="drow-val" id="mDate">—</span></div>
+            </div>
+            <div class="total-pill">
+                <span class="tl">Total a Debitar</span>
+                <span class="tv" id="mTotal">R$ 0,00</span>
+            </div>
+            <div class="alert-warn">
+                <span style="font-size:.95rem;flex-shrink:0">⚠️</span>
+                <div><strong>Ação irreversível</strong>O débito será realizado imediatamente após a confirmação e não poderá ser cancelado por este sistema.</div>
+            </div>
+            <div class="prog-wrap" id="progWrap">
+                <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+                <div class="prog-lbl">Processando pagamento...</div>
+            </div>
+            </div>
+            <div class="modal-footer">
+            <button class="btn-modal-cancel" id="payCancel" onclick="closePayModal()">Cancelar</button>
+            <button class="btn-modal-pay" id="payBtn" onclick="executePay()">
+                <span class="spinner" id="paySpinner"></span>
+                <span id="payBtnText">💳 Confirmar Pagamento</span>
+            </button>
+            </div>
+        </div>
+        </div>
+
+        <script src="Javascript/scripts.js"></script>
+
+    </body>
+</html>
